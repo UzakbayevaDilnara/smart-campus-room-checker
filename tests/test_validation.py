@@ -16,7 +16,7 @@ def test_valid_durations(minutes):
     assert validate_duration(minutes) is None
 
 
-@pytest.mark.parametrize("minutes", [0, 121])
+@pytest.mark.parametrize("minutes", [-5, 0, 121])
 def test_invalid_durations_message(minutes):
     assert validate_duration(minutes) == (
         f"Duration must be between 1 and 120 minutes. You entered {minutes}.")
