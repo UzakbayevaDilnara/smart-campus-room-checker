@@ -2,6 +2,8 @@
 
 from datetime import datetime
 
+MAX_DURATION_MIN = 120
+
 
 def validate_start(start: datetime, now: datetime) -> str | None:
     """Return an error message, or None if the start time is valid (AC1)."""
@@ -11,7 +13,8 @@ def validate_start(start: datetime, now: datetime) -> str | None:
 
 
 def validate_duration(minutes: int) -> str | None:
-    """Return an error message, or None if the duration is valid (AC2)."""
-    if minutes <= 0 or minutes > 120:
-        return "Invalid duration."
+    """Return an error message, or None if the duration is valid (AC2, AC6)."""
+    if minutes <= 0 or minutes > MAX_DURATION_MIN:
+        return (f"Duration must be between 1 and {MAX_DURATION_MIN} minutes. "
+                f"You entered {minutes}.")
     return None
