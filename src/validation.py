@@ -11,7 +11,8 @@ def validate_start(start: datetime, now: datetime) -> str | None:
 
 
 def validate_duration(minutes: int) -> str | None:
-    """Return an error message, or None if the duration is valid (AC2)."""
+    """Return an error message, or None if the duration is valid (AC2, AC6)."""
     if minutes <= 0 or minutes > 120:
-        return "Invalid duration."
+        return ("Duration must be between 1 and 120 minutes. "
+                f"You entered {minutes}.")
     return None
